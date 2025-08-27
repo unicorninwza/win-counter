@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Counter Widget</title>
+<style>
+  body {
+    background: transparent;
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    font-size: 48px;
+    text-align: center;
+  }
+  #counter {
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<div id="counter">0/10</div>
+
+<script>
+let counter = 0;
+let maxValue = 10;
+
+function updateCounter() {
+  const el = document.getElementById("counter");
+  el.textContent = `${counter}/${maxValue}`;
+  if (counter < 0) {
+    el.style.color = "red";
+  } else if (counter === 0) {
+    el.style.color = "white";
+  } else {
+    el.style.color = "lime";
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp") {
+    counter++;
+    updateCounter();
+  } else if (e.key === "ArrowDown") {
+    counter--;
+    updateCounter();
+  }
+});
+
+// พิมพ์แก้ไขค่าได้ใน Console เช่น setCounter(99,10)
+function setCounter(val, max) {
+  counter = val;
+  if (max !== undefined) maxValue = max;
+  updateCounter();
+}
+
+updateCounter();
+</script>
+</body>
+</html>
+
